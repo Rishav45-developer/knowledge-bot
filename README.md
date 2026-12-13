@@ -1,26 +1,18 @@
-<div align="center">
-
 # AI Knowledge Bot
 
-**Upload your documents. Ask questions. Get answers grounded in your own knowledge.**
+> An AI-powered assistant built as a set of FastAPI microservices. Ask it any question and get an answer, or upload your own documents and chat with them: it searches your files and answers from their content. Asynchronous processing, vector search, and a local language model all run on your own infrastructure, with no paid AI API.
 
-A document question-answering platform built as a set of FastAPI microservices,
-with asynchronous processing, vector search, and a local LLM, so your documents never leave your machine.
-
-<br />
-
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
-![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white)
-![Ollama](https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white)
-![ChromaDB](https://img.shields.io/badge/ChromaDB-FF6446?style=for-the-badge)
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
-
-</div>
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat&logo=redis&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=flat&logo=rabbitmq&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-white?style=flat&logo=ollama&logoColor=black)
+![ChromaDB](https://img.shields.io/badge/ChromaDB-FF6446?style=flat)
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat&logo=langchain&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat)
 
 ---
 
@@ -45,7 +37,12 @@ with asynchronous processing, vector search, and a local LLM, so your documents 
 
 ## Overview
 
-AI Knowledge Bot lets each user build a private knowledge base from their own files and then chat with it.
+AI Knowledge Bot is a general-purpose AI assistant that can also read your documents. It offers two ways to chat:
+
+- **General chat**: ask any question and get an answer from the local language model. Conversation history is saved per user and sent to the model as context.
+- **Document chat**: upload PDF or text files, then ask questions about them. The assistant finds the most relevant passages and answers from them, across all of your documents or just one that you choose.
+
+Document chat works like this:
 
 1. A user registers and logs in.
 2. They upload a PDF or text file.
@@ -57,6 +54,8 @@ Everything runs locally: the language model and the embedding model are served b
 
 ## Features
 
+- **Two chat modes**: general conversation, or document chat grounded in your own files. The mode is chosen per message with the `mode` field.
+- **Conversation history**: conversations and messages are stored per user and passed to the model as context.
 - **Authentication**: registration and login with hashed passwords and JWT access tokens.
 - **Per-user isolation**: every search is filtered by the signed-in user, and a document can only be selected by its owner.
 - **Asynchronous processing**: uploads return immediately; a RabbitMQ worker does the heavy lifting.
@@ -114,6 +113,8 @@ PostgreSQL and Ollama run on the host machine; the containers reach them through
 
 ## How a question gets answered
 
+This is the flow in document mode. In general mode the chat service skips retrieval and sends the conversation straight to the model.
+
 ```text
 Question ──► Chat service ──► Redis cache hit? ──yes──► use cached context
                                    │ no
@@ -129,15 +130,13 @@ Question ──► Chat service ──► Redis cache hit? ──yes──► us
 
 ## Tech stack
 
-| Area | Technology |
-|---|---|
-| API framework | FastAPI, Uvicorn |
-| Language | Python 3.12 |
-| Databases | PostgreSQL (SQLAlchemy), ChromaDB (vectors) |
-| Messaging and cache | RabbitMQ (pika), Redis |
-| AI | Ollama, LangChain, LangGraph, `nomic-embed-text` embeddings |
-| Auth | JWT (HS256), bcrypt password hashing |
-| Packaging | Docker, Docker Compose |
+- **Backend:** ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
+- **AI and search:** ![Ollama](https://img.shields.io/badge/Ollama-white?style=flat&logo=ollama&logoColor=black) ![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat&logo=langchain&logoColor=white) ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat) ![ChromaDB](https://img.shields.io/badge/ChromaDB-FF6446?style=flat)
+- **Data and messaging:** ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat&logo=redis&logoColor=white) ![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=flat&logo=rabbitmq&logoColor=white)
+- **Infrastructure and tools:** ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
+- **Frontend (in progress):** ![Next.js](https://img.shields.io/badge/Next.js-black?style=flat&logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+
+Authentication uses JWT (HS256) with bcrypt password hashing. Embeddings are created by the `nomic-embed-text` model, and the services use SQLAlchemy for database access.
 
 ## Project structure
 
