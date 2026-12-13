@@ -1,5 +1,5 @@
-
 import os
+import time
 
 import chromadb
 from dotenv import load_dotenv
@@ -15,15 +15,62 @@ OLLAMA_BASE_URL = os.getenv(
 )
 
 
+# When CHROMA_HOST is set, connect to the shared Chroma server so that
+# only ONE process ever opens the on-disk index. When it is not set, fall
+# back to the original local persistent folder.
+CHROMA_HOST = os.getenv("CHROMA_HOST")
+CHROMA_PORT = int(os.getenv("CHROMA_PORT", "8000"))
+
+
 embedding_model = OllamaEmbeddings(
     model="nomic-embed-text",
     base_url=OLLAMA_BASE_URL
 )
 
 
-client = chromadb.PersistentClient(
-    path="./chroma_db"
-)
+def _create_client():
+    if not CHROMA_HOST:
+        print(
+            "Chroma mode: LOCAL persistent folder ./chroma_db",
+            flush=True,
+        )
+        return chromadb.PersistentClient(
+            path="./chroma_db"
+        )
+
+    last_error = None
+
+    # The Chroma server may still be starting; retry for about 30 seconds.
+    for attempt in range(1, 16):
+        try:
+            http_client = chromadb.HttpClient(
+                host=CHROMA_HOST,
+                port=CHROMA_PORT,
+            )
+            http_client.heartbeat()
+
+            print(
+                f"Chroma mode: SERVER at {CHROMA_HOST}:{CHROMA_PORT}",
+                flush=True,
+            )
+            return http_client
+
+        except Exception as error:
+            last_error = error
+            print(
+                f"Waiting for Chroma server "
+                f"({attempt}/15): {error}",
+                flush=True,
+            )
+            time.sleep(2)
+
+    raise RuntimeError(
+        f"Could not connect to Chroma server at "
+        f"{CHROMA_HOST}:{CHROMA_PORT}"
+    ) from last_error
+
+
+client = _create_client()
 
 
 collection = client.get_or_create_collection(
