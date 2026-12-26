@@ -11,7 +11,7 @@
 ![Ollama](https://img.shields.io/badge/Ollama-white?style=flat&logo=ollama&logoColor=black)
 ![ChromaDB](https://img.shields.io/badge/ChromaDB-FF6446?style=flat)
 ![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat&logo=langchain&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat)
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat&logo=langchain&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat)
 
 Frontend repository: [knowledge-bot-frontend](https://github.com/Rishav45-developer/knowledge-bot-frontend)
