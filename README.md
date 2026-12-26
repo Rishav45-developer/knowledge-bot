@@ -14,6 +14,8 @@
 ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat)
 
+Frontend repository: [knowledge-bot-frontend](https://github.com/Rishav45-developer/knowledge-bot-frontend)
+
 ---
 
 ## Table of contents
@@ -134,7 +136,9 @@ Question ──► Chat service ──► Redis cache hit? ──yes──► us
 - **AI and search:** ![Ollama](https://img.shields.io/badge/Ollama-white?style=flat&logo=ollama&logoColor=black) ![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat&logo=langchain&logoColor=white) ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat) ![ChromaDB](https://img.shields.io/badge/ChromaDB-FF6446?style=flat)
 - **Data and messaging:** ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat&logo=redis&logoColor=white) ![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=flat&logo=rabbitmq&logoColor=white)
 - **Infrastructure and tools:** ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
-- **Frontend (in progress):** ![Next.js](https://img.shields.io/badge/Next.js-black?style=flat&logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+- **Frontend:** ![Next.js](https://img.shields.io/badge/Next.js-black?style=flat&logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+
+The web interface lives in a separate repository: [knowledge-bot-frontend](https://github.com/Rishav45-developer/knowledge-bot-frontend).
 
 Authentication uses JWT (HS256) with bcrypt password hashing. Embeddings are created by the `nomic-embed-text` model, and the services use SQLAlchemy for database access.
 
@@ -361,7 +365,7 @@ docker compose up -d --no-build chat-service   # restart it with the new image
 - [x] Semantic search with per-user and per-document filtering
 - [x] Retrieval-augmented chat with LangGraph
 - [x] Dedicated Chroma server shared by the API and the worker
-- [ ] Next.js + TypeScript frontend (in progress, in a separate repository)
+- [x] Next.js + TypeScript frontend: [knowledge-bot-frontend](https://github.com/Rishav45-developer/knowledge-bot-frontend)
 - [ ] Endpoint for document and chunk statistics
 - [ ] Password reset
 - [ ] Source citations in chat answers
